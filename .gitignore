@@ -1,0 +1,6 @@
+api/data/*.sqlite
+api/data/*.sqlite-wal
+api/data/*.sqlite-shm
+api/data/*.db
+.DS_Store
+Thumbs.db
