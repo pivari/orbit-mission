@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbit Mission: Interactive Space Physics & Orbital Mechanics Lab | Math Fest</title>
+    <meta name="description" content="Orbit Mission is a free, open-licensed (MIT) educational physics simulator by Fabrizio and Irene Pivari on Math Fest (https://mathfest.it/orbit-mission.html). Experiment with launch angle, thrust power, progressive levels (F = G·M/r²), 3-strike level rules, and participant leaderboards.">
+    <meta name="keywords" content="Orbit Mission, space physics simulator, orbital mechanics, gravity simulation, Newton law of gravitation, progressive levels, leaderboard, educational physics lab, OER, MIT license, Math Fest, Fabrizio and Irene Pivari">
+    <meta name="author" content="Fabrizio Pivari, Irene Pivari">
+    <meta name="copyright" content="Copyright (c) 2026 Fabrizio and Irene Pivari. Released under the MIT License.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://mathfest.it/orbit-mission.html">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="apple-touch-icon" href="./favicon.png">
+
+    <!-- Open Graph Metadata (LinkedIn, Facebook, WhatsApp, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Math Fest">
+    <meta property="og:title" content="Orbit Mission — Interactive Space Physics Lab">
+    <meta property="og:description" content="Explore Newtonian gravity, orbital trajectories, progressive levels, 3-attempt level challenges, and community leaderboards in an open-licensed (MIT) browser physics lab developed by Fabrizio and Irene Pivari.">
+    <meta property="og:url" content="https://mathfest.it/orbit-mission.html">
+    <meta property="og:image" content="https://mathfest.it/orbit-mission-og.jpeg">
+    <meta property="og:image:secure_url" content="https://mathfest.it/orbit-mission-og.jpeg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Orbit Mission space physics simulation showing a probe launching toward a target space station around a gravity-well planet">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter / X Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Orbit Mission — Interactive Space Physics Lab">
+    <meta name="twitter:description" content="Open-licensed (MIT) space physics and orbital mechanics simulation by Fabrizio and Irene Pivari on Math Fest.">
+    <meta name="twitter:image" content="https://mathfest.it/orbit-mission-og.jpeg">
+    <meta name="twitter:image:alt" content="Orbit Mission space physics simulation showing a probe launching toward a target space station around a gravity-well planet">
+
+    <!-- Structured Data (Schema.org JSON-LD for Search Engines, OER & AI) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Orbit Mission",
+      "alternateName": "Orbit Mission: Space Physics Lab",
+      "url": "https://mathfest.it/orbit-mission.html",
+      "image": "https://mathfest.it/orbit-mission-og.jpeg",
+      "description": "Open educational resource (OER) and interactive client-side simulation exploring Newtonian gravity, orbital mechanics, progressive levels, planetary mass effects, and participant leaderboards.",
+      "applicationCategory": "EducationalApplication",
+      "genre": "Physics & Orbital Mechanics Simulation",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires HTML5 Canvas and JavaScript enabled",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
+      "copyrightHolder": [
+        { "@type": "Person", "name": "Fabrizio Pivari", "url": "https://pivari.com" },
+        { "@type": "Person", "name": "Irene Pivari" }
+      ],
+      "version": "2.1",
+      "author": [
+        { "@type": "Person", "name": "Fabrizio Pivari", "url": "https://pivari.com" },
+        { "@type": "Person", "name": "Irene Pivari" }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Math Fest",
+        "url": "https://mathfest.it"
+      },
+      "educationalUse": [
+        "Physics Laboratory",
+        "Orbital Mechanics",
+        "Newtonian Gravity Exploration",
+        "STEM Education"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- Tailwind CSS for responsive layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Modern font 'Inter' & 'JetBrains Mono' for telemetry -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #060913;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.08) 0%, transparent 45%);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        body:fullscreen,
+        body:-webkit-full-screen {
+            background-color: #060913;
+            width: 100vw;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #38bdf8;
+            cursor: pointer;
+            margin-top: -5px;
+            border: 2px solid #0f172a;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.18);
+        }
+        input[type=range]:disabled::-webkit-slider-thumb {
+            background: #64748b;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #1e293b;
+            border-radius: 999px;
+            border: 1px solid #334155;
+        }
+
+        input[type=range].slider-emerald::-webkit-slider-thumb {
+            background: #10b981;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+        }
+
+        .btn-launch {
+            background: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
+            box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);
+            transition: all 0.2s ease;
+        }
+        .btn-launch:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(14, 165, 233, 0.5);
+            filter: brightness(1.06);
+        }
+        .btn-launch:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        .btn-launch:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-reset, .btn-header {
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid #334155;
+            transition: all 0.2s ease;
+        }
+        .btn-reset:hover, .btn-header:hover {
+            background: rgba(51, 65, 85, 0.9);
+            border-color: #475569;
+        }
+        .btn-reset:active, .btn-header:active {
+            transform: scale(0.97);
+        }
+
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 0.75rem;
+            background: radial-gradient(circle at 52% 52%, #0f172a 0%, #050811 65%, #02040a 100%);
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.94) translateY(6px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .feedback-box {
+            animation: fadeInScale 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body id="appRoot" class="min-h-screen flex flex-col justify-between p-3 sm:p-5">
+
+    <!-- Header -->
+    <header class="max-w-6xl w-full mx-auto flex flex-col md:flex-row justify-between items-center bg-slate-900/75 border border-slate-800/90 rounded-2xl px-5 py-3.5 mb-4 shadow-xl backdrop-blur-md">
+        <div class="flex items-center space-x-3.5 mb-2.5 md:mb-0">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500/20 to-indigo-500/20 border border-sky-400/30 flex items-center justify-center text-sky-400 shadow-inner">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+                </svg>
+            </div>
+            <div>
+                <div class="flex items-center space-x-2">
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400">
+                        Orbit Mission
+                    </h1>
+                    <span class="text-[10px] font-mono-tech uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                        v2.1 · MIT
+                    </span>
+                </div>
+                <p class="text-xs text-slate-400">Progressive Orbital Mechanics Lab • <a href="https://mathfest.it/orbit-mission.html" class="text-sky-400 hover:underline">mathfest.it/orbit-mission.html</a></p>
+            </div>
+        </div>
+
+        <!-- Telemetry, Level, Tries & Score Counters, Docs & Fullscreen Toggle -->
+        <div class="flex items-center flex-wrap justify-center gap-2 sm:gap-2.5">
+            <div class="bg-slate-950/70 border border-slate-800 px-3 py-1.5 rounded-xl text-center min-w-[66px]">
+                <span class="block text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Level</span>
+                <span id="levelDisplay" class="text-base sm:text-lg font-bold font-mono-tech text-sky-400">1</span>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 px-3 py-1.5 rounded-xl text-center min-w-[74px]">
+                <span class="block text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Tries Left</span>
+                <span id="triesLeftDisplay" class="text-base sm:text-lg font-bold font-mono-tech text-rose-400">3</span>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 px-3 py-1.5 rounded-xl text-center min-w-[72px]">
+                <span class="block text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Launches</span>
+                <span id="attemptsDisplay" class="text-base sm:text-lg font-bold font-mono-tech text-amber-400">0</span>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 px-3 py-1.5 rounded-xl text-center min-w-[76px]">
+                <span class="block text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Score</span>
+                <span id="scoreDisplay" class="text-base sm:text-lg font-bold font-mono-tech text-emerald-400">0</span>
+            </div>
+            <button type="button" id="docsBtn" class="btn-header text-slate-200 px-3 py-2.5 rounded-xl flex items-center space-x-1.5 text-xs font-semibold cursor-pointer" title="Open Documentation & Physics Guide">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <span>Guide</span>
+            </button>
+            <button type="button" id="fullscreenBtn" class="btn-header text-slate-200 px-3 py-2.5 rounded-xl flex items-center space-x-1.5 text-xs font-semibold cursor-pointer" title="Toggle Fullscreen Mode">
+                <svg id="fullscreenIconEnter" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                </svg>
+                <svg id="fullscreenIconExit" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-sky-400 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25" />
+                </svg>
+                <span id="fullscreenLabel" class="hidden sm:inline">Fullscreen</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content: Simulation Canvas + Control Panel -->
+    <main class="max-w-6xl w-full mx-auto flex-grow grid grid-cols-1 lg:grid-cols-3 gap-4">
+        
+        <!-- Simulation Viewport -->
+        <section aria-label="Orbital Simulation Canvas" class="lg:col-span-2 relative bg-slate-900/80 border border-slate-800 rounded-2xl p-2 shadow-2xl flex flex-col min-h-[400px] sm:min-h-[500px]">
+            <div id="canvasContainer" class="relative w-full h-full flex-grow overflow-hidden rounded-xl">
+                <canvas id="gameCanvas"></canvas>
+                
+                <!-- Top-left Legend Overlay -->
+                <div class="absolute top-3 left-3 bg-slate-950/75 backdrop-blur-md border border-slate-800/90 rounded-xl p-2.5 text-xs space-y-1.5 pointer-events-none shadow-lg">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-indigo-500 inline-block shadow-[0_0_8px_#6366f1]"></span>
+                        <span class="text-slate-300">Planet (Level Gravity Well)</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full border-2 border-emerald-400 inline-block shadow-[0_0_6px_#10b981]"></span>
+                        <span class="text-slate-300">Target Space Station</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3.5 h-0.5 bg-sky-400 inline-block"></span>
+                        <span class="text-slate-300">Launch Vector / Trajectory</span>
+                    </div>
+                </div>
+
+                <!-- Top-right Level & Tries Badge -->
+                <div id="levelDynamicsBadge" class="absolute top-3 right-3 bg-slate-950/75 backdrop-blur-md border border-slate-800/90 rounded-xl px-3 py-1.5 text-[11px] font-mono-tech text-slate-300 pointer-events-none shadow-lg">
+                    LEVEL 1 • 3 TRIES ON SCHEME
+                </div>
+
+                <!-- Bottom-left Live HUD -->
+                <div id="hudBar" class="absolute bottom-3 left-3 bg-slate-950/70 backdrop-blur-md border border-slate-800/80 rounded-lg px-3 py-1.5 text-[11px] font-mono-tech text-slate-400 pointer-events-none flex flex-wrap gap-x-3 gap-y-1 transition-colors">
+                    <span>LVL: <strong id="hudLevel" class="text-sky-400">1</strong></span>
+                    <span>•</span>
+                    <span>TRIES: <strong id="hudTries" class="text-rose-400">3/3</strong></span>
+                    <span>•</span>
+                    <span>ANGLE: <strong id="hudAngle" class="text-sky-400">45°</strong></span>
+                    <span>•</span>
+                    <span>THRUST: <strong id="hudPower" class="text-emerald-400">55%</strong></span>
+                    <span>•</span>
+                    <span>MASS: <strong id="hudMass" class="text-indigo-400">1.0x</strong></span>
+                    <span>•</span>
+                    <span>NEXT HIT: <strong id="hudPotential" class="text-amber-400">115 pts</strong></span>
+                </div>
+
+                <!-- Educational & Game Over Feedback Overlay -->
+                <div id="feedbackOverlay" class="hidden absolute inset-0 bg-slate-950/75 backdrop-blur-sm rounded-xl flex items-center justify-center p-4 z-10">
+                    <div id="feedbackCard" class="feedback-box max-w-md w-full bg-slate-900 border-2 border-slate-700 rounded-2xl p-6 text-center shadow-2xl">
+                        <div id="feedbackIcon" class="w-14 h-14 mx-auto mb-3 rounded-full flex items-center justify-center text-3xl">
+                            🚀
+                        </div>
+                        <h2 id="feedbackTitle" class="text-xl font-bold mb-2 text-white">Outcome Title</h2>
+                        <p id="feedbackMessage" class="text-sm text-slate-300 leading-relaxed mb-5">
+                            Detailed physics explanation of what happened during flight.
+                        </p>
+                        <div id="feedbackActions" class="flex flex-col sm:flex-row gap-2.5">
+                            <button type="button" id="feedbackSaveRecordBtn" class="hidden flex-1 py-2.5 px-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl transition cursor-pointer shadow-lg shadow-emerald-500/20">
+                                💾 Save Record
+                            </button>
+                            <button type="button" id="feedbackCloseBtn" class="flex-1 py-2.5 px-4 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-xl transition cursor-pointer shadow-lg shadow-sky-500/20">
+                                Continue
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flight Controls & Level Telemetry -->
+        <aside aria-label="Flight Controls and Level Telemetry" class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between space-y-5 backdrop-blur-sm">
+            
+            <div>
+                <h2 class="text-base font-bold text-white mb-1 flex items-center">
+                    <span class="w-1.5 h-5 bg-gradient-to-b from-sky-400 to-emerald-400 rounded-full mr-2.5"></span>
+                    Flight &amp; Level Telemetry
+                </h2>
+                <p class="text-xs text-slate-400 mb-4">
+                    You have up to <strong>3 failed launches per level</strong> before Game Over. Docking advances the level with higher planet mass and shifted positions.
+                </p>
+
+                <!-- Control 1: Launch Angle -->
+                <div class="mb-3.5 bg-slate-950/65 p-3.5 rounded-xl border border-slate-800/90">
+                    <div class="flex justify-between items-center mb-2">
+                        <label for="angleSlider" class="text-xs font-semibold uppercase tracking-wide text-slate-300">Launch Angle</label>
+                        <span id="angleValue" class="text-xs font-bold font-mono-tech text-sky-400 bg-sky-950/90 px-2.5 py-0.5 rounded-md border border-sky-800/60">45°</span>
+                    </div>
+                    <input type="range" id="angleSlider" min="0" max="90" value="45" class="w-full">
+                    <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                        <span>0° (Horizontal)</span>
+                        <span>45° (Default)</span>
+                        <span>90° (Vertical)</span>
+                    </div>
+                </div>
+
+                <!-- Control 2: Thrust Power -->
+                <div class="mb-3.5 bg-slate-950/65 p-3.5 rounded-xl border border-slate-800/90">
+                    <div class="flex justify-between items-center mb-2">
+                        <label for="powerSlider" class="text-xs font-semibold uppercase tracking-wide text-slate-300">Thrust Power</label>
+                        <span id="powerValue" class="text-xs font-bold font-mono-tech text-emerald-400 bg-emerald-950/90 px-2.5 py-0.5 rounded-md border border-emerald-800/60">55%</span>
+                    </div>
+                    <input type="range" id="powerSlider" min="10" max="100" value="55" class="w-full slider-emerald">
+                    <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                        <span>10% (Low)</span>
+                        <span>55% (Default)</span>
+                        <span>100% (Max)</span>
+                    </div>
+                </div>
+
+                <!-- Readout 3: Level Planet Mass & Scheme Attempts -->
+                <div class="mb-5 bg-slate-950/65 p-3.5 rounded-xl border border-indigo-900/60">
+                    <div class="flex justify-between items-center mb-1.5">
+                        <span class="text-xs font-semibold uppercase tracking-wide text-slate-300">Level Planet Mass</span>
+                        <span id="massValue" class="text-xs font-bold font-mono-tech text-indigo-400 bg-indigo-950/90 px-2.5 py-0.5 rounded-md border border-indigo-800/60">1.0x</span>
+                    </div>
+                    <p id="levelRuleText" class="text-[11px] text-slate-400 leading-snug">
+                        Level 1 baseline gravity (1.0x). Three misses on the same level trigger Game Over.
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="grid grid-cols-3 gap-2.5">
+                    <button type="button" id="launchBtn" class="col-span-2 btn-launch text-slate-950 font-extrabold text-sm py-3 px-4 rounded-xl flex items-center justify-center space-x-2 cursor-pointer">
+                        <span>🚀 LAUNCH PROBE</span>
+                    </button>
+                    <button type="button" id="resetBtn" class="col-span-1 btn-reset text-slate-200 font-semibold text-sm py-3 px-3 rounded-xl flex items-center justify-center cursor-pointer" title="Restart a new mission from Level 1">
+                        <span id="resetLabel">↺ RESET</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Physics Insight Box -->
+            <article class="bg-indigo-950/25 border border-indigo-500/30 rounded-xl p-3.5">
+                <h3 class="text-[11px] font-bold uppercase tracking-wider text-indigo-400 mb-1 flex items-center">
+                    💡 Mission Rules
+                </h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    Gravity follows <code class="text-indigo-300 bg-indigo-950/80 px-1.5 py-0.5 rounded font-mono-tech">F = G·M/r²</code>. Each level allows up to <strong>3 failed attempts</strong>; a 3rd miss on the same layout ends the run in <strong>Game Over</strong>.
+                </p>
+            </article>
+
+        </aside>
+    </main>
+
+    <!-- Pilot Nickname & Community Leaderboard Section -->
+    <section id="leaderboardSection" aria-label="Pilot Profile and Leaderboard" class="max-w-6xl w-full mx-auto mt-4 grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Nickname & Optional Unconstrained Password -->
+        <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 shadow-xl backdrop-blur-sm flex flex-col justify-between space-y-4">
+            <div>
+                <h2 class="text-base font-bold text-white mb-1 flex items-center">
+                    <span class="w-1.5 h-5 bg-gradient-to-b from-amber-400 to-sky-400 rounded-full mr-2.5"></span>
+                    Pilot &amp; Leaderboard ID
+                </h2>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Set a nickname to save your score. A password is <strong>optional and has no restrictions</strong> (protects an existing nickname if set). Need a memorable password? Try <a href="https://mathfest.it/eqpass.html" target="_blank" rel="noopener" class="text-sky-400 hover:underline font-semibold">EqPass</a>.
+                </p>
+            </div>
+
+            <form id="pilotForm" class="space-y-3">
+                <div>
+                    <label for="nicknameInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-300 mb-1">
+                        Nickname
+                    </label>
+                    <input
+                        type="text"
+                        id="nicknameInput"
+                        maxlength="32"
+                        placeholder="e.g. AstroPilot"
+                        class="w-full bg-slate-950/80 border border-slate-700 focus:border-sky-400 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none transition"
+                    >
+                </div>
+
+                <div>
+                    <label for="passwordInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-300 mb-1">
+                        Password <span class="text-slate-500 normal-case font-normal">(optional, no rules)</span>
+                    </label>
+                    <input
+                        type="password"
+                        id="passwordInput"
+                        placeholder="Optional password"
+                        autocomplete="off"
+                        class="w-full bg-slate-950/80 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none transition"
+                    >
+                </div>
+
+                <div class="flex items-center gap-2 pt-1">
+                    <button
+                        type="submit"
+                        id="saveScoreBtn"
+                        class="flex-1 py-2.5 px-4 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs rounded-xl transition cursor-pointer shadow-lg shadow-sky-500/15"
+                    >
+                        💾 Save Current Score
+                    </button>
+                    <button
+                        type="button"
+                        id="refreshBoardBtn"
+                        class="btn-reset py-2.5 px-3 text-slate-200 font-semibold text-xs rounded-xl cursor-pointer"
+                        title="Refresh leaderboard"
+                    >
+                        ↻
+                    </button>
+                </div>
+            </form>
+
+            <p id="leaderboardStatus" class="text-xs text-slate-400 min-h-[18px] leading-snug">
+                Ready to sync with SQLite leaderboard.
+            </p>
+        </div>
+
+        <!-- Leaderboard Table -->
+        <div class="lg:col-span-2 bg-slate-900/85 border border-slate-800 rounded-2xl p-5 shadow-xl backdrop-blur-sm flex flex-col justify-between">
+            <div>
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                    <h2 class="text-base font-bold text-white flex items-center">
+                        <span class="w-1.5 h-5 bg-gradient-to-b from-emerald-400 to-indigo-400 rounded-full mr-2.5"></span>
+                        Top Pilots Leaderboard
+                    </h2>
+                    <span class="text-[11px] font-mono-tech text-slate-400 bg-slate-950/70 border border-slate-800 px-2.5 py-1 rounded-lg">
+                        SQLite + PHP
+                    </span>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-800/90 bg-slate-950/50">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-[11px] font-mono-tech uppercase tracking-wider text-slate-400 bg-slate-950/80">
+                                <th class="py-2.5 px-3">#</th>
+                                <th class="py-2.5 px-3">Pilot</th>
+                                <th class="py-2.5 px-3 text-right">Best Score</th>
+                                <th class="py-2.5 px-3 text-right">Max Level</th>
+                                <th class="py-2.5 px-3 text-right">Launches</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody" class="divide-y divide-slate-800/70 font-mono-tech text-xs">
+                            <tr>
+                                <td colspan="5" class="py-6 px-3 text-center text-slate-500 font-sans">
+                                    Loading leaderboard...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <p class="text-[11px] text-slate-500 mt-3">
+                Scores are automatically submitted on <strong>Game Over</strong> and when advancing levels if a nickname is entered, or can be saved right after Game Over via <strong>💾 Save Record</strong>.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="max-w-6xl w-full mx-auto mt-4 text-center text-xs text-slate-500 space-y-1">
+        <p>
+            <strong>Orbit Mission v2.1</strong> • Developed by <strong>Fabrizio and Irene Pivari</strong> • <a href="https://mathfest.it/orbit-mission.html" class="text-sky-400 hover:underline">https://mathfest.it/orbit-mission.html</a>
+        </p>
+        <p>
+            Open Educational Resource (OER) • Released under the <a href="./LICENSE" class="text-emerald-400 hover:underline">MIT License</a> • <a href="./orbit-mission.md" class="text-sky-400 hover:underline">Documentation</a> • <a href="./CITATION.cff" class="text-sky-400 hover:underline">Citation</a>
+        </p>
+    </footer>
+
+    <!-- Internal Documentation / Guide Modal -->
+    <div id="docsModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="docsModalTitle">
+        <div class="feedback-box bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="flex justify-between items-center px-6 py-4 border-b border-slate-800 bg-slate-950/50">
+                <div class="flex items-center space-x-2.5">
+                    <span class="text-xl">📖</span>
+                    <div>
+                        <h2 id="docsModalTitle" class="text-base sm:text-lg font-bold text-white">Orbit Mission v2.1 — Documentation</h2>
+                        <p class="text-[11px] text-slate-400">Built-in User Guide · MIT License • <a href="https://mathfest.it/orbit-mission.html" class="text-sky-400 hover:underline font-mono-tech">mathfest.it</a></p>
+                    </div>
+                </div>
+                <button type="button" id="docsCloseTopBtn" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition cursor-pointer" aria-label="Close documentation">✕</button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-300 leading-relaxed">
+                <section>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-1.5">1. Progressive Levels &amp; Game Over Rule</h3>
+                    <p>Docking with the <strong>Target Space Station</strong> advances you to the next level with slightly higher planet mass (<code class="font-mono-tech text-indigo-300">1.0x</code> up to <code class="font-mono-tech text-indigo-300">2.2x</code>) and relocated planet, launch pad, and station coordinates. If you miss <strong>3 times on the same level</strong>, the mission ends in <strong>Game Over</strong>, with a <strong>💾 Save Record</strong> option whenever your score is above zero.</p>
+                </section>
+                <section>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1.5">2. Controls &amp; Parameters</h3>
+                    <ul class="space-y-1.5 text-xs sm:text-sm list-disc list-inside text-slate-300">
+                        <li><strong>Launch Angle (<code class="font-mono-tech text-sky-300">0° – 90°</code>):</strong> Sets initial trajectory angle (45° default).</li>
+                        <li><strong>Thrust Power (<code class="font-mono-tech text-emerald-300">10% – 100%</code>):</strong> Sets initial speed (55% default).</li>
+                        <li><strong>Level Planet Mass (<code class="font-mono-tech text-indigo-300">1.0x – 2.2x</code>):</strong> Automatically scaled per level.</li>
+                        <li><strong>Tries Left:</strong> Remaining failed attempts allowed on the current level (out of 3).</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1.5">3. Open License (MIT) &amp; Leaderboard</h3>
+                    <p class="text-xs sm:text-sm">Released as an OER under the <strong>MIT License</strong> by <strong>Fabrizio and Irene Pivari</strong>. See <code class="font-mono-tech text-emerald-300">LICENSE</code> and <code class="font-mono-tech text-emerald-300">CITATION.cff</code>.</p>
+                </section>
+            </div>
+            <div class="px-6 py-3.5 border-t border-slate-800 bg-slate-950/50 flex flex-col sm:flex-row justify-between items-center gap-2">
+                <a href="./orbit-mission.md" target="_blank" rel="noopener" class="text-xs font-mono-tech text-sky-400 hover:underline">📄 Open orbit-mission.md</a>
+                <button type="button" id="docsCloseBtn" class="px-5 py-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs rounded-xl transition cursor-pointer">Close Guide</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ORBIT MISSION - Progressive Physics, Rendering & Leaderboard v2.1
+         * Copyright (c) 2026 Fabrizio and Irene Pivari
+         * Licensed under the MIT License (see LICENSE file).
+         */
+        const DEFAULTS = { angle: 45, power: 55, level: 1, maxLevelErrors: 3 };
+        const API_ENDPOINT = './api/orbit-mission-api.php';
+        const STORAGE_NICK_KEY = 'orbit_mission_nickname_v2';
+        const STORAGE_PASS_KEY = 'orbit_mission_password_v2';
+        const STORAGE_LOCAL_BOARD_KEY = 'orbit_mission_local_board_v2';
+        const BASE_PLANET_MASS = 4500;
+        const G = 1.2;
+
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('canvasContainer');
+        const angleSlider = document.getElementById('angleSlider');
+        const powerSlider = document.getElementById('powerSlider');
+        const angleValue = document.getElementById('angleValue');
+        const powerValue = document.getElementById('powerValue');
+        const massValue = document.getElementById('massValue');
+        const levelRuleText = document.getElementById('levelRuleText');
+        const levelDynamicsBadge = document.getElementById('levelDynamicsBadge');
+        const hudBar = document.getElementById('hudBar');
+        const hudLevel = document.getElementById('hudLevel');
+        const hudTries = document.getElementById('hudTries');
+        const hudAngle = document.getElementById('hudAngle');
+        const hudPower = document.getElementById('hudPower');
+        const hudMass = document.getElementById('hudMass');
+        const hudPotential = document.getElementById('hudPotential');
+        const launchBtn = document.getElementById('launchBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const resetLabel = document.getElementById('resetLabel');
+        const docsBtn = document.getElementById('docsBtn');
+        const docsModal = document.getElementById('docsModal');
+        const docsCloseBtn = document.getElementById('docsCloseBtn');
+        const docsCloseTopBtn = document.getElementById('docsCloseTopBtn');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const fullscreenIconEnter = document.getElementById('fullscreenIconEnter');
+        const fullscreenIconExit = document.getElementById('fullscreenIconExit');
+        const fullscreenLabel = document.getElementById('fullscreenLabel');
+        const levelDisplay = document.getElementById('levelDisplay');
+        const triesLeftDisplay = document.getElementById('triesLeftDisplay');
+        const attemptsDisplay = document.getElementById('attemptsDisplay');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const feedbackOverlay = document.getElementById('feedbackOverlay');
+        const feedbackCard = document.getElementById('feedbackCard');
+        const feedbackIcon = document.getElementById('feedbackIcon');
+        const feedbackTitle = document.getElementById('feedbackTitle');
+        const feedbackMessage = document.getElementById('feedbackMessage');
+        const feedbackSaveRecordBtn = document.getElementById('feedbackSaveRecordBtn');
+        const feedbackCloseBtn = document.getElementById('feedbackCloseBtn');
+        const pilotForm = document.getElementById('pilotForm');
+        const nicknameInput = document.getElementById('nicknameInput');
+        const passwordInput = document.getElementById('passwordInput');
+        const saveScoreBtn = document.getElementById('saveScoreBtn');
+        const refreshBoardBtn = document.getElementById('refreshBoardBtn');
+        const leaderboardStatus = document.getElementById('leaderboardStatus');
+        const leaderboardBody = document.getElementById('leaderboardBody');
+
+        let gameState = { isLaunching: false, isGameOver: false, pendingNextLevel: false, level: 1, levelErrors: 0, attempts: 0, roundAttempts: 0, score: 0, stars: [], trail: [], particles: [], layoutNorm: { planetX: 0.52, planetY: 0.52, padX: 0.14, padY: 0.82, targetX: 0.84, targetY: 0.24 } };
+        let world = { width: 800, height: 500, planet: { x: 0, y: 0, baseRadius: 42, radius: 42, massMultiplier: 1.0, mass: BASE_PLANET_MASS }, pad: { x: 0, y: 0, width: 38, height: 12 }, probe: { x: 0, y: 0, vx: 0, vy: 0, radius: 7, angle: 45 }, target: { x: 0, y: 0, radius: 24, pulse: 0 } };
+
+        function escapeHtml(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+        function loadSavedCredentials() { try { const n = localStorage.getItem(STORAGE_NICK_KEY)||''; const p = sessionStorage.getItem(STORAGE_PASS_KEY)||''; if(n) nicknameInput.value=n; if(p) passwordInput.value=p; } catch(_){} }
+        function persistCredentials() { const n = nicknameInput.value.trim(); const p = passwordInput.value; try { n?localStorage.setItem(STORAGE_NICK_KEY,n):localStorage.removeItem(STORAGE_NICK_KEY); p?sessionStorage.setItem(STORAGE_PASS_KEY,p):sessionStorage.removeItem(STORAGE_PASS_KEY); } catch(_){} }
+        function getLocalBoard() { try { const r = localStorage.getItem(STORAGE_LOCAL_BOARD_KEY); const d = r?JSON.parse(r):[]; return Array.isArray(d)?d:[]; } catch(_){ return []; } }
+        function saveLocalBoardEntry(e) { const list = getLocalBoard(); const norm = e.nickname.toLowerCase(); const i = list.findIndex(x=>String(x.nickname||'').toLowerCase()===norm); if(i>=0){ if(e.best_score>list[i].best_score||(e.best_score===list[i].best_score&&e.max_level>list[i].max_level)) list[i]=e; } else list.push(e); list.sort((a,b)=>(b.best_score-a.best_score)||(b.max_level-a.max_level)||(a.launches-b.launches)); const top=list.slice(0,15); try{localStorage.setItem(STORAGE_LOCAL_BOARD_KEY,JSON.stringify(top));}catch(_){} return top; }
+        function renderLeaderboard(rows) {
+            const me = nicknameInput.value.trim().toLowerCase();
+            if(!Array.isArray(rows)||!rows.length){ leaderboardBody.innerHTML='<tr><td colspan="5" class="py-6 px-3 text-center text-slate-500 font-sans">No scores recorded yet. Enter a nickname and launch your probe!</td></tr>'; return; }
+            leaderboardBody.innerHTML = rows.map((r,i)=>{ const rank=i+1; const nick=String(r.nickname||'Pilot'); const isMe=me&&nick.toLowerCase()===me; const medal=rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':`${rank}`; return `<tr class="${isMe?'bg-sky-500/10 text-white':'text-slate-300 hover:bg-slate-900/60'} transition-colors"><td class="py-2.5 px-3 font-bold text-slate-400">${medal}</td><td class="py-2.5 px-3 font-sans font-semibold ${isMe?'text-sky-300':'text-slate-200'}">${escapeHtml(nick)}</td><td class="py-2.5 px-3 text-right font-bold text-emerald-400">${Number(r.best_score||0)}</td><td class="py-2.5 px-3 text-right text-sky-400">Lvl ${Number(r.max_level||1)}</td><td class="py-2.5 px-3 text-right text-amber-400">${Number(r.launches||0)}</td></tr>`; }).join('');
+        }
+        async function fetchLeaderboard() {
+            try { const res = await fetch(`${API_ENDPOINT}?limit=15`,{cache:'no-store'}); if(!res.ok) throw 0; const d = await res.json(); if(d&&d.ok&&Array.isArray(d.leaderboard)){ renderLeaderboard(d.leaderboard); leaderboardStatus.textContent='Leaderboard synced with SQLite.'; leaderboardStatus.className='text-xs text-emerald-400 min-h-[18px] leading-snug'; return; } throw 0; }
+            catch(_){ renderLeaderboard(getLocalBoard()); leaderboardStatus.textContent='Offline/local view active (PHP/SQLite endpoint not yet reached).'; leaderboardStatus.className='text-xs text-amber-400 min-h-[18px] leading-snug'; }
+        }
+        async function submitScoreToLeaderboard(cs=null,cl=null,cla=null) {
+            const nick = nicknameInput.value.trim(); persistCredentials();
+            if(!nick){ leaderboardStatus.textContent='Enter a nickname to save your score to the leaderboard.'; leaderboardStatus.className='text-xs text-amber-400 min-h-[18px] leading-snug'; return null; }
+            const payload = { nickname:nick, password:passwordInput.value===''?null:passwordInput.value, score:cs!==null?cs:gameState.score, max_level:cl!==null?cl:gameState.level, launches:cla!==null?cla:gameState.attempts };
+            saveScoreBtn.disabled = true;
+            try { const res = await fetch(API_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}); const d = await res.json().catch(()=>({})); if(!res.ok||!d.ok){ leaderboardStatus.textContent=d.error||'Could not update leaderboard.'; leaderboardStatus.className='text-xs text-rose-400 min-h-[18px] leading-snug'; return d; } if(Array.isArray(d.leaderboard)) renderLeaderboard(d.leaderboard); leaderboardStatus.textContent=d.message||'Score saved!'; leaderboardStatus.className='text-xs text-emerald-400 min-h-[18px] leading-snug'; return d; }
+            catch(_){ renderLeaderboard(saveLocalBoardEntry({nickname:nick,best_score:payload.score,max_level:payload.max_level,launches:payload.launches})); leaderboardStatus.textContent='Saved locally in browser (server endpoint unavailable).'; leaderboardStatus.className='text-xs text-amber-400 min-h-[18px] leading-snug'; return {ok:true,local:true}; }
+            finally{ saveScoreBtn.disabled=false; }
+        }
+        function getTriesLeft(){ return Math.max(0,DEFAULTS.maxLevelErrors-gameState.levelErrors); }
+        function updateTriesHUD(){ const l=getTriesLeft(); triesLeftDisplay.textContent=l; hudTries.textContent=`${l}/${DEFAULTS.maxLevelErrors}`; triesLeftDisplay.className=l===1?'text-base sm:text-lg font-bold font-mono-tech text-rose-500 animate-pulse':'text-base sm:text-lg font-bold font-mono-tech text-rose-400'; }
+        function getPointsForAttempt(n){ return n<=1?100:n===2?75:n===3?50:n===4?30:20; }
+        function getLevelBonus(l){ return l*15; }
+        function updatePotentialScoreHUD(){ const n=gameState.isLaunching?gameState.roundAttempts:gameState.roundAttempts+1; hudPotential.textContent=`${getPointsForAttempt(n)+getLevelBonus(gameState.level)} pts`; }
+        function generateStars(){ const cols=['255, 255, 255','186, 230, 253','199, 210, 254']; gameState.stars=Array.from({length:110},()=>({x:Math.random()*world.width,y:Math.random()*world.height,size:Math.random()*1.8+0.4,alpha:Math.random()*0.75+0.2,color:cols[Math.floor(Math.random()*cols.length)]})); }
+        function getMassMultiplierForLevel(l){ return Math.min(2.2,Number((1.0+(l-1)*0.12).toFixed(2))); }
+        function updatePlanetMass(m){ world.planet.massMultiplier=m; world.planet.mass=BASE_PLANET_MASS*m; world.planet.radius=world.planet.baseRadius*(0.72+m*0.26); const fmt=`${m.toFixed(2).replace(/\.?0+$/,'')}x`; massValue.textContent=fmt; hudMass.textContent=`${m.toFixed(1)}x`; }
+        function generateLevelLayout(l){
+            if(l<=1){ gameState.layoutNorm={planetX:0.52,planetY:0.52,padX:0.14,padY:0.82,targetX:0.84,targetY:0.24}; return; }
+            const padX=0.09+Math.random()*Math.min(0.15,0.08+l*0.01), padY=0.70+Math.random()*Math.min(0.18,0.11+l*0.01), targetX=0.75+Math.random()*0.15, targetY=0.14+Math.random()*0.28;
+            let planetX=0.52, planetY=0.52;
+            for(let a=0;a<30;a++){ const cx=0.42+Math.random()*0.20, cy=0.36+Math.random()*0.30; if(Math.hypot(cx-padX,cy-padY)>=0.30&&Math.hypot(cx-targetX,cy-targetY)>=0.28){ planetX=cx; planetY=cy; break; } }
+            gameState.layoutNorm={planetX,planetY,padX,padY,targetX,targetY};
+        }
+        function applyLevelToWorld(){
+            const l=gameState.level, m=getMassMultiplierForLevel(l);
+            world.planet.baseRadius=Math.max(26,Math.min(world.width,world.height)*0.084); updatePlanetMass(m);
+            world.planet.x=world.width*gameState.layoutNorm.planetX; world.planet.y=world.height*gameState.layoutNorm.planetY;
+            world.pad.x=world.width*gameState.layoutNorm.padX; world.pad.y=world.height*gameState.layoutNorm.padY;
+            world.target.x=world.width*gameState.layoutNorm.targetX; world.target.y=world.height*gameState.layoutNorm.targetY; world.target.radius=Math.max(18,Math.min(world.width,world.height)*0.05);
+            levelDisplay.textContent=l; hudLevel.textContent=l; updateTriesHUD();
+            const fmt=`${m.toFixed(2).replace(/\.?0+$/,'')}x`;
+            levelDynamicsBadge.textContent=l===1?'LEVEL 1 • 3 TRIES ON SCHEME':`LEVEL ${l} • GRAVITY ${fmt} • ${getTriesLeft()} TRIES LEFT`;
+            levelRuleText.textContent=l===1?'Level 1 baseline gravity (1.0x). Three misses on the same level trigger Game Over.':`Level ${l} active: planet mass is ${fmt}, positions shifted, and up to 3 misses are allowed per level.`;
+            updatePotentialScoreHUD();
+        }
+        function resizeCanvas(){ const r=container.getBoundingClientRect(); canvas.width=Math.max(1,r.width); canvas.height=Math.max(1,r.height); world.width=canvas.width; world.height=canvas.height; applyLevelToWorld(); generateStars(); if(!gameState.isLaunching&&!gameState.isGameOver) resetProbePosition(); }
+        function resetProbePosition(){ gameState.isLaunching=false; gameState.trail=[]; gameState.particles=[]; world.probe.x=world.pad.x; world.probe.y=world.pad.y-world.pad.height/2-world.probe.radius; world.probe.vx=0; world.probe.vy=0; world.probe.angle=parseInt(angleSlider.value,10); const ok=!gameState.isGameOver; launchBtn.disabled=!ok; angleSlider.disabled=!ok; powerSlider.disabled=!ok; updatePotentialScoreHUD(); }
+        function fullMissionReset(){ feedbackOverlay.classList.add('hidden'); feedbackSaveRecordBtn.classList.add('hidden'); gameState.isGameOver=false; gameState.pendingNextLevel=false; gameState.level=1; gameState.levelErrors=0; gameState.attempts=0; gameState.roundAttempts=0; gameState.score=0; attemptsDisplay.textContent='0'; scoreDisplay.textContent='0'; angleSlider.value=DEFAULTS.angle; powerSlider.value=DEFAULTS.power; angleValue.textContent='45°'; powerValue.textContent='55%'; hudAngle.textContent='45°'; hudPower.textContent='55%'; generateLevelLayout(1); applyLevelToWorld(); resetProbePosition(); resetLabel.textContent='✓ RESET'; hudBar.classList.add('border-sky-500/60'); setTimeout(()=>{ resetLabel.textContent='↺ RESET'; hudBar.classList.remove('border-sky-500/60'); },600); }
+        function toggleFullscreen(){ const el=document.documentElement; const isFs=document.fullscreenElement||document.webkitFullscreenElement; if(!isFs){ el.requestFullscreen?.().catch(()=>{}) || el.webkitRequestFullscreen?.(); } else { document.exitFullscreen?.().catch(()=>{}) || document.webkitExitFullscreen?.(); } }
+        function updateFullscreenUI(){ const isFs=Boolean(document.fullscreenElement||document.webkitFullscreenElement); fullscreenIconEnter.classList.toggle('hidden',isFs); fullscreenIconExit.classList.toggle('hidden',!isFs); fullscreenLabel.textContent=isFs?'Exit Fullscreen':'Fullscreen'; setTimeout(resizeCanvas,50); }
+        function launchProbe(){ if(gameState.isLaunching||gameState.isGameOver) return; feedbackOverlay.classList.add('hidden'); resetProbePosition(); gameState.isLaunching=true; gameState.attempts++; gameState.roundAttempts++; attemptsDisplay.textContent=gameState.attempts; updatePotentialScoreHUD(); launchBtn.disabled=true; angleSlider.disabled=true; powerSlider.disabled=true; const rad=(parseFloat(angleSlider.value)*Math.PI)/180; const sp=(parseFloat(powerSlider.value)/100)*11.5; world.probe.vx=Math.cos(rad)*sp; world.probe.vy=-Math.sin(rad)*sp; }
+        function createParticles(x,y,color,count){ for(let i=0;i<count;i++){ const a=Math.random()*Math.PI*2, sp=Math.random()*3+0.5; gameState.particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1.0,color}); } }
+        function showFeedback(type,title,msg,btn='Try Again'){
+            gameState.isLaunching=false;
+            feedbackSaveRecordBtn.classList.toggle('hidden',!(type==='gameover'&&gameState.score>0));
+            if(type==='success'){ feedbackCard.className="feedback-box max-w-md w-full bg-slate-900 border-2 border-emerald-500 rounded-2xl p-6 text-center shadow-2xl"; feedbackIcon.className="w-14 h-14 mx-auto mb-3 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl"; feedbackIcon.textContent="🛰️"; feedbackTitle.className="text-xl font-bold mb-2 text-emerald-400"; feedbackCloseBtn.className="flex-1 py-2.5 px-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl transition cursor-pointer shadow-lg shadow-emerald-500/20"; }
+            else if(type==='gameover'){ feedbackCard.className="feedback-box max-w-md w-full bg-slate-900 border-2 border-rose-600 rounded-2xl p-6 text-center shadow-2xl"; feedbackIcon.className="w-14 h-14 mx-auto mb-3 rounded-full bg-rose-600/25 text-rose-400 flex items-center justify-center text-3xl"; feedbackIcon.textContent="🛑"; feedbackTitle.className="text-2xl font-extrabold mb-2 text-rose-400"; feedbackCloseBtn.className="flex-1 py-2.5 px-4 bg-rose-500 hover:bg-rose-400 text-slate-950 font-extrabold rounded-xl transition cursor-pointer shadow-lg shadow-rose-500/25"; }
+            else if(type==='crash'){ feedbackCard.className="feedback-box max-w-md w-full bg-slate-900 border-2 border-rose-500 rounded-2xl p-6 text-center shadow-2xl"; feedbackIcon.className="w-14 h-14 mx-auto mb-3 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center text-3xl"; feedbackIcon.textContent="💥"; feedbackTitle.className="text-xl font-bold mb-2 text-rose-400"; feedbackCloseBtn.className="flex-1 py-2.5 px-4 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-xl transition cursor-pointer shadow-lg shadow-sky-500/20"; }
+            else { feedbackCard.className="feedback-box max-w-md w-full bg-slate-900 border-2 border-amber-500 rounded-2xl p-6 text-center shadow-2xl"; feedbackIcon.className="w-14 h-14 mx-auto mb-3 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-3xl"; feedbackIcon.textContent="🌌"; feedbackTitle.className="text-xl font-bold mb-2 text-amber-400"; feedbackCloseBtn.className="flex-1 py-2.5 px-4 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-xl transition cursor-pointer shadow-lg shadow-sky-500/20"; }
+            feedbackTitle.textContent=title; feedbackMessage.textContent=msg; feedbackCloseBtn.textContent=btn; feedbackOverlay.classList.remove('hidden');
+        }
+        function handleSchemeMiss(kind,reason){
+            gameState.levelErrors++; updateTriesHUD(); const left=getTriesLeft();
+            if(gameState.levelErrors>=DEFAULTS.maxLevelErrors){
+                gameState.isGameOver=true; launchBtn.disabled=true; angleSlider.disabled=true; powerSlider.disabled=true;
+                const nickPresent=Boolean(nicknameInput.value.trim());
+                if(nickPresent&&gameState.score>0) submitScoreToLeaderboard(gameState.score,gameState.level,gameState.attempts);
+                const saveHint=gameState.score>0?(nickPresent?' Score sent to leaderboard — click Save Record to check or update your pilot entry.':' Click Save Record to enter a nickname and record your score before starting a new mission.'):'';
+                showFeedback('gameover','Game Over — 3rd Miss on Level '+gameState.level,`${reason} Final run summary: Level ${gameState.level}, Score ${gameState.score} pts across ${gameState.attempts} launches.${saveHint}`,'↺ Start New Mission');
+                return;
+            }
+            const w=left===1?'1 try left':`${left} tries left`;
+            showFeedback(kind,kind==='crash'?`Planetary Impact! (${w})`:`Lost in Deep Space! (${w})`,`${reason} You have ${w} on Level ${gameState.level} before Game Over.`,`Try Again (${w})`);
+        }
+        function updatePhysics(){
+            world.target.pulse=(world.target.pulse+0.05)%(Math.PI*2);
+            for(let i=gameState.particles.length-1;i>=0;i--){ const p=gameState.particles[i]; p.x+=p.vx; p.y+=p.vy; p.life-=0.03; if(p.life<=0) gameState.particles.splice(i,1); }
+            if(!gameState.isLaunching) return;
+            const dx=world.planet.x-world.probe.x, dy=world.planet.y-world.probe.y, distSq=dx*dx+dy*dy, dist=Math.sqrt(distSq);
+            if(dist<=world.planet.radius+world.probe.radius){ createParticles(world.probe.x,world.probe.y,'#f43f5e',28); const mn=world.planet.massMultiplier>1.2?` Level ${gameState.level} has ${world.planet.massMultiplier.toFixed(2).replace(/\.?0+$/,'')}x gravity.`:''; handleSchemeMiss('crash',`Insufficient thrust or too low an angle pulled the probe into the planet.${mn}`); return; }
+            const f=(G*world.planet.mass)/Math.max(distSq,900);
+            world.probe.vx+=f*(dx/dist); world.probe.vy+=f*(dy/dist); world.probe.x+=world.probe.vx; world.probe.y+=world.probe.vy;
+            world.probe.angle=Math.atan2(-world.probe.vy,world.probe.vx)*(180/Math.PI);
+            if(Math.random()>0.25){ gameState.trail.push({x:world.probe.x,y:world.probe.y}); if(gameState.trail.length>200) gameState.trail.shift(); }
+            if(Math.random()>0.45) createParticles(world.probe.x,world.probe.y,'#38bdf8',1);
+            const tDist=Math.hypot(world.target.x-world.probe.x,world.target.y-world.probe.y);
+            if(tDist<=world.target.radius+world.probe.radius){
+                const basePts=getPointsForAttempt(gameState.roundAttempts), bonusPts=getLevelBonus(gameState.level), earned=basePts+bonusPts;
+                const lbl=gameState.roundAttempts===1?'1st attempt':`${gameState.roundAttempts} attempts`;
+                gameState.score+=earned; scoreDisplay.textContent=gameState.score;
+                if(nicknameInput.value.trim()) submitScoreToLeaderboard(gameState.score,gameState.level,gameState.attempts);
+                gameState.roundAttempts=0; gameState.levelErrors=0; gameState.pendingNextLevel=true;
+                const nextLvl=gameState.level+1, nextMass=getMassMultiplierForLevel(nextLvl).toFixed(2).replace(/\.?0+$/,'');
+                createParticles(world.target.x,world.target.y,'#10b981',32);
+                showFeedback('success',`Level ${gameState.level} Cleared! (+${earned} pts)`,`Docked in ${lbl} (${basePts} pts + ${bonusPts} level bonus)! Ready for Level ${nextLvl}: planet mass increases to ${nextMass}x and positions shift.`,`Start Level ${nextLvl} →`);
+                return;
+            }
+            if(world.probe.x<-45||world.probe.x>world.width+45||world.probe.y<-45||world.probe.y>world.height+45){
+                const p=parseInt(powerSlider.value,10);
+                handleSchemeMiss('lost',p>70?'Too much thrust! The probe exceeded escape velocity and drifted away into deep space.':'Off-course trajectory! The probe missed the gravitational capture window and drifted into deep space.');
+            }
+        }
+        function drawScene(){
+            ctx.clearRect(0,0,world.width,world.height);
+            gameState.stars.forEach(s=>{ ctx.fillStyle=`rgba(${s.color},${s.alpha})`; ctx.beginPath(); ctx.arc(s.x,s.y,s.size,0,Math.PI*2); ctx.fill(); });
+
+            const mr=world.planet.massMultiplier, auraR=world.planet.radius*(3.2+mr*0.7), auraA=Math.min(0.42,0.16+mr*0.12);
+            const auraGrad=ctx.createRadialGradient(world.planet.x,world.planet.y,world.planet.radius,world.planet.x,world.planet.y,auraR);
+            auraGrad.addColorStop(0,`rgba(99, 102, 241, ${auraA})`); auraGrad.addColorStop(0.55,`rgba(79, 70, 229, ${auraA*0.3})`); auraGrad.addColorStop(1,'rgba(99, 102, 241, 0)');
+            ctx.fillStyle=auraGrad; ctx.beginPath(); ctx.arc(world.planet.x,world.planet.y,auraR,0,Math.PI*2); ctx.fill();
+
+            ctx.strokeStyle=`rgba(129, 140, 248, ${0.15+mr*0.08})`; ctx.setLineDash([5,5]); ctx.lineWidth=1; ctx.beginPath(); ctx.arc(world.planet.x,world.planet.y,world.planet.radius*2.4,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+
+            const pGrad=ctx.createRadialGradient(world.planet.x-world.planet.radius*0.32,world.planet.y-world.planet.radius*0.32,world.planet.radius*0.1,world.planet.x,world.planet.y,world.planet.radius);
+            if(mr<1.25){ pGrad.addColorStop(0,'#818cf8'); pGrad.addColorStop(0.65,'#4f46e5'); pGrad.addColorStop(1,'#1e1b4b'); }
+            else if(mr<1.65){ pGrad.addColorStop(0,'#a78bfa'); pGrad.addColorStop(0.65,'#6d28d9'); pGrad.addColorStop(1,'#1e1b4b'); }
+            else { pGrad.addColorStop(0,'#e879f9'); pGrad.addColorStop(0.65,'#86198f'); pGrad.addColorStop(1,'#170f2e'); }
+            ctx.fillStyle=pGrad; ctx.beginPath(); ctx.arc(world.planet.x,world.planet.y,world.planet.radius,0,Math.PI*2); ctx.fill();
+            ctx.strokeStyle='rgba(199, 210, 254, 0.25)'; ctx.lineWidth=1.5; ctx.stroke();
+
+            const po=Math.sin(world.target.pulse)*4;
+            ctx.strokeStyle='rgba(16, 185, 129, 0.32)'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(world.target.x,world.target.y,world.target.radius+po,0,Math.PI*2); ctx.stroke();
+            ctx.strokeStyle='#10b981'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(world.target.x,world.target.y,world.target.radius,0,Math.PI*2); ctx.stroke();
+            ctx.save(); ctx.translate(world.target.x,world.target.y); ctx.rotate(world.target.pulse*0.25); ctx.fillStyle='#059669'; ctx.fillRect(-13,-2.5,26,5); ctx.fillStyle='#34d399'; ctx.beginPath(); ctx.arc(0,0,5,0,Math.PI*2); ctx.fill(); ctx.restore();
+
+            ctx.fillStyle='#475569'; ctx.beginPath(); ctx.roundRect(world.pad.x-world.pad.width/2,world.pad.y-world.pad.height/2,world.pad.width,world.pad.height,4); ctx.fill(); ctx.strokeStyle='#94a3b8'; ctx.lineWidth=1; ctx.stroke();
+
+            if(!gameState.isLaunching&&!gameState.isGameOver){
+                const rad=(parseFloat(angleSlider.value)*Math.PI)/180, pw=parseFloat(powerSlider.value), len=28+(pw/100)*68;
+                const ex=world.probe.x+Math.cos(rad)*len, ey=world.probe.y-Math.sin(rad)*len;
+                ctx.strokeStyle='#38bdf8'; ctx.lineWidth=2.5; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(world.probe.x,world.probe.y); ctx.lineTo(ex,ey); ctx.stroke(); ctx.setLineDash([]);
+                ctx.save(); ctx.translate(ex,ey); ctx.rotate(-rad); ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.moveTo(6,0); ctx.lineTo(-4,-4); ctx.lineTo(-4,4); ctx.closePath(); ctx.fill(); ctx.restore();
+            }
+
+            if(gameState.trail.length>1){ ctx.strokeStyle='rgba(56, 189, 248, 0.65)'; ctx.lineWidth=2; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(gameState.trail[0].x,gameState.trail[0].y); for(let i=1;i<gameState.trail.length;i++) ctx.lineTo(gameState.trail[i].x,gameState.trail[i].y); ctx.stroke(); ctx.setLineDash([]); }
+            gameState.particles.forEach(p=>{ ctx.globalAlpha=Math.max(0,p.life); ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,2.5,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1.0; });
+
+            ctx.save(); ctx.translate(world.probe.x,world.probe.y); ctx.rotate((-world.probe.angle*Math.PI)/180);
+            if(gameState.isLaunching){ const fl=7+Math.random()*6; ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.moveTo(-6,-3); ctx.lineTo(-6-fl,0); ctx.lineTo(-6,3); ctx.closePath(); ctx.fill(); }
+            ctx.fillStyle='#f8fafc'; ctx.beginPath(); ctx.moveTo(11,0); ctx.lineTo(-7,-6.5); ctx.lineTo(-4,0); ctx.lineTo(-7,6.5); ctx.closePath(); ctx.fill();
+            ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.arc(1.5,0,2.5,0,Math.PI*2); ctx.fill();
+            ctx.restore();
+        }
+        function gameLoop(){ updatePhysics(); drawScene(); requestAnimationFrame(gameLoop); }
+
+        angleSlider.addEventListener('input',e=>{ const v=`${e.target.value}°`; angleValue.textContent=v; hudAngle.textContent=v; if(!gameState.isLaunching&&!gameState.isGameOver) world.probe.angle=parseInt(e.target.value,10); });
+        powerSlider.addEventListener('input',e=>{ const v=`${e.target.value}%`; powerValue.textContent=v; hudPower.textContent=v; });
+        pilotForm.addEventListener('submit',e=>{ e.preventDefault(); submitScoreToLeaderboard(); });
+        nicknameInput.addEventListener('change',persistCredentials); passwordInput.addEventListener('change',persistCredentials);
+        refreshBoardBtn.addEventListener('click',fetchLeaderboard);
+        launchBtn.addEventListener('click',launchProbe); resetBtn.addEventListener('click',fullMissionReset);
+        fullscreenBtn.addEventListener('click',toggleFullscreen);
+        docsBtn.addEventListener('click',()=>docsModal.classList.remove('hidden'));
+        docsCloseBtn.addEventListener('click',()=>docsModal.classList.add('hidden'));
+        docsCloseTopBtn.addEventListener('click',()=>docsModal.classList.add('hidden'));
+        docsModal.addEventListener('click',e=>{ if(e.target===docsModal) docsModal.classList.add('hidden'); });
+        document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!docsModal.classList.contains('hidden')) docsModal.classList.add('hidden'); });
+        document.addEventListener('fullscreenchange',updateFullscreenUI); document.addEventListener('webkitfullscreenchange',updateFullscreenUI);
+        feedbackSaveRecordBtn.addEventListener('click',()=>{ feedbackOverlay.classList.add('hidden'); const el=document.getElementById('pilotForm')||nicknameInput; el.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>{ if(!nicknameInput.value.trim()) nicknameInput.focus(); else submitScoreToLeaderboard(gameState.score,gameState.level,gameState.attempts); },250); });
+        feedbackCloseBtn.addEventListener('click',()=>{ feedbackOverlay.classList.add('hidden'); if(gameState.isGameOver){ fullMissionReset(); return; } if(gameState.pendingNextLevel){ gameState.pendingNextLevel=false; gameState.level++; generateLevelLayout(gameState.level); applyLevelToWorld(); } resetProbePosition(); });
+        window.addEventListener('resize',resizeCanvas);
+        window.onload=function(){ loadSavedCredentials(); generateLevelLayout(1); resizeCanvas(); fetchLeaderboard(); gameLoop(); };
+    </script>
+</body>
+</html>
