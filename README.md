@@ -3,8 +3,7 @@
 **Interactive Space Physics & Orbital Mechanics Lab**  
 Authors: **Fabrizio and Irene Pivari** · Publisher: **Math Fest** [orbit-mission.html](https://mathfest.it/orbit-mission.html) · License: **MIT**
 
-Orbit Mission is an open educational resource (OER) and browser-based physics lab for exploring Newtonian gravitation (```math
-F = G \cdot M / r^2```), launch trajectories, progressive planetary mass scaling (`1.0x`–`2.2x`), a 3-miss-per-level Game Over rule, a Game Over record-saving flow, and an optional PHP/SQLite leaderboard.
+Orbit Mission is an open educational resource (OER) and browser-based physics lab for exploring Newtonian gravitation (F = G * M / r^2), launch trajectories, progressive planetary mass scaling (`1.0x`–`2.2x`), a 3-miss-per-level Game Over rule, a Game Over record-saving flow, and an optional PHP/SQLite leaderboard.
 
 ## Repository Contents
 
