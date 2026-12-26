@@ -1,6 +1,6 @@
 <?php
 /**
- * Orbit Mission Leaderboard API — v2.1
+ * Orbit Mission Leaderboard API — v3.0
  * Copyright (c) 2026 Fabrizio and Irene Pivari
  * Licensed under the MIT License (see LICENSE file).
  */
