@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software in teaching or research, please cite it as below."
 title: "Orbit Mission: Interactive Space Physics & Orbital Mechanics Lab"
-version: "2.1"
-date-released: "2026-12-20"
+version: "3.0"
+date-released: "2026-12-23"
 license: MIT
 authors:
   - family-names: "Pivari"
@@ -12,10 +12,11 @@ authors:
     given-names: "Irene"
 repository-code: "https://github.com/pivari/orbit-mission"
 url: "https://mathfest.it/orbit-mission.html"
-abstract: "Interactive client-side educational simulation exploring Newtonian gravity, orbital mechanics, progressive planetary mass scaling, 3-miss level limits, and an optional PHP/SQLite leaderboard."
+abstract: "Interactive client-side educational simulation exploring Newtonian gravity, rocket mass rotation, orbital mechanics, progressive levels, 3-miss level limits, and an optional PHP/SQLite leaderboard."
 keywords:
   - orbital mechanics
   - Newtonian gravity
+  - rocket mass classes
   - physics simulation
   - OER
   - STEM education
